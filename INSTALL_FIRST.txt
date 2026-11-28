@@ -1,0 +1,13 @@
+FINVA PRODUCTION PHASE 1 — SAFE LOCAL UPGRADE
+
+1. DO NOT DEPLOY TO THE INTERNET. This is still a local-test build.
+2. Stop npm start; back up your data.json.
+3. Extract ZIP into a temporary folder.
+4. Copy server/index.js, tools/, postgres/ and .gitignore into the EXISTING FINVA project.
+5. Optionally replace package.json (only adds 'preflight' and 'backup' scripts).
+6. Keep data.json, server/finva-integrations.js and public/ files unchanged.
+7. In your existing project folder: npm run preflight  AND  npm test
+8. Run npm start; test one simulation order, WhatsApp and admin manual-payment hold.
+9. Read PRODUCTION_PHASE_1_README.md for encrypted backup instructions.
+
+NO real SMS/payments are enabled. PostgreSQL schema is a DRAFT ONLY; no DB migration is performed.

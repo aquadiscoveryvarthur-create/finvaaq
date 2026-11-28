@@ -1,0 +1,86 @@
+FINVA — Phase 3: OTP provider preparation + RAZORPAY TEST checkout
+===================================================================
+THIS IS A LOCAL TEST/STAGING BUILD ONLY. NO LIVE PAYMENTS. DO NOT PUBLISH.
+
+Upgrade your existing Windows AquaOps/FINVA project
+-------------------------------------------------
+1. Stop the server with Ctrl+C.
+2. Copy your existing data.json to a safe backup location.
+3. Also back up server/index.js and public/shop.html.
+4. Extract the ZIP, then copy THESE FILES to their matching locations:
+     server/index.js
+     server/finva-integrations.js   <-- NEW file, required
+     public/shop.html
+5. DO NOT replace data.json, public/index.html, or your whole project folder.
+6. Open Command Prompt in the existing project folder and run: npm start
+7. Open http://localhost:3000/shop and use the CURRENT simulated OTP checkout.
+
+What changes immediately?
+------------------------
+- Nothing changes in your cart, fish quantity selector (starts at 0),
+  order tracking, order details, delivery zones, or admin panel.
+- Simulated OTP remains the default. It appears on the page; NO SMS is sent.
+- Normal simulation orders remain available. NO MONEY is collected.
+- Razorpay TEST checkout is hidden until you explicitly configure test keys.
+- Verified test payment creates an AquaOps test order and reserves fish stock.
+- Live deployment is intentionally disabled in this package.
+
+Optional: Enable Razorpay TEST checkout (never use live keys)
+----------------------------------------------------------
+1. Create a Razorpay merchant account and select TEST MODE in its dashboard.
+2. Get only TEST API credentials. Keep the secret PRIVATE.
+3. In the same CMD terminal, set environment variables locally:
+     set FINVA_RAZORPAY_SANDBOX=1
+     set FINVA_RAZORPAY_TEST_KEY_ID=rzp_test_YOUR_TEST_KEY_ID
+     set FINVA_RAZORPAY_TEST_KEY_SECRET=YOUR_TEST_SECRET
+     npm start
+4. Open FINVA, sign in with test OTP, select fish, check a permitted PIN,
+   and proceed to checkout. An additional "Razorpay (TEST MODE)" button appears.
+5. Follow Razorpay's test-payment checkout. NO REAL FUNDS MOVE.
+6. Confirm the order appears in FINVA My Orders and AquaOps Admin.
+7. On a later restart, environment variables must be set again in CMD.
+8. DO NOT SEND TEST OR LIVE SECRET KEYS IN CHAT OR SCREENSHOTS.
+
+Optional: Configure real SMS OTP from MSG91 (separate from Razorpay)
+-----------------------------------------------------------------
+This is OPTIONAL and must be provisioned by you after the approved template,
+account settings and Indian telecom DLT requirements are handled.
+Do not enable until your provider account is ready. Real OTP SMS can cost money.
+
+In Command Prompt, set:
+     set FINVA_AUTH_MODE=msg91
+     set FINVA_MSG91_AUTHKEY=YOUR_PRIVATE_AUTHKEY
+     set FINVA_MSG91_TEMPLATE_ID=YOUR_APPROVED_TEMPLATE_ID
+     npm start
+
+If absent, local simulated OTP remains enabled by default.
+The MSG91 path uses provider APIs but is NOT verified against a real account.
+Before public deployment test actual SMS delivery, rate limits, retries,
+expiry, lost phones, consent and DLT compliance. OTPs and sessions are
+currently in memory and reset whenever the server restarts.
+
+Safety and remaining work
+-------------------------
+- This package intentionally refuses NODE_ENV=production and binds only
+  to 127.0.0.1. Do not place it directly on a public server.
+- The existing JSON store is not a replacement for transactional PostgreSQL.
+- Razorpay TEST captures are verified via HMAC signature and gateway API checks.
+- There are NO live refunds, durable webhook reconciliation, asynchronous
+  event processing, automatic recovery from dropped callbacks, or production
+  stock holds. These are required before live payment launch.
+- If stock or delivery changes after a test payment, the intent is flagged
+  for manual review and no order is created; review in your test merchant
+  dashboard. This should be reconciled automatically before live payments.
+- Always keep original working data.json; the ZIP does not contain it.
+
+Test checklist
+--------------
+[ ] Existing homepage and 0-start quantity selection still work
+[ ] Add to Cart stores the selected count, without changing on +/- alone
+[ ] Cart -> login -> checkout works as before
+[ ] PIN 560087 resolves to approved Varthur when active in admin
+[ ] Simulated checkout creates one order in both FINVA and AquaOps
+[ ] Optional TEST gateway button appears only when configured
+[ ] A Razorpay test payment creates one test order and reserves stock
+[ ] My Orders shows correct test payment label, tracking and details
+[ ] No real money or live SMS used unless explicitly configured for SMS

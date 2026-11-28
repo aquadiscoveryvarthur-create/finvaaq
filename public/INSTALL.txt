@@ -1,0 +1,10 @@
+FINVA V4 — Mobile Shopping & Premium Fish Catalogue
+
+1. Stop AquaOps with Ctrl+C.
+2. Back up your current public/shop.html and data.json.
+3. Copy shop.html and finva-hero-clean.png into your EXISTING project's public folder.
+4. Do not replace server/index.js, public/index.html, or data.json.
+5. Run npm start and open http://localhost:3000/shop
+6. Hard refresh Ctrl+Shift+R. Test category filters, search, cart, PIN 560087 and a simulation order.
+
+No real payments. Keep testing locally.

@@ -1,0 +1,15 @@
+{
+  "name": "aquaops-admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test",
+    "preflight": "node tools/finva-preflight.mjs",
+    "backup": "node tools/finva-safe-backup.mjs create"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
